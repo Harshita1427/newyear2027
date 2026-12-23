@@ -214,6 +214,71 @@ function playMusic(){
   musicTimer = setInterval(playNote, 450);
 }
 </script>
+<div id="giftCard" onclick="openGift()">
+  <div class="gift">
+    💌
+    <h2>आपके लिए खास संदेश</h2>
+    <p>कार्ड खोलने के लिए यहाँ क्लिक करें</p>
+  </div>
+</div>
+
+<div id="giftMessage">
+  <div class="inside">
+    <h1>🎉 Happy New Year 2027 🎉</h1>
+    <h2>आपके लिए ढेर सारी शुभकामनाएँ ❤️</h2>
+    <p>आपका नया साल खुशियों, सफलता और अच्छे अवसरों से भरा रहे।</p>
+    <button onclick="closeGift()">कार्ड बंद करें</button>
+  </div>
+</div>
+
+<style>
+#giftCard{
+  max-width:350px;
+  margin:25px auto;
+  padding:30px 15px;
+  background:linear-gradient(135deg,#f8d56b,#a66b15);
+  color:#351600;
+  border:3px solid white;
+  border-radius:20px;
+  cursor:pointer;
+  box-shadow:0 0 25px gold;
+}
+.gift{font-size:25px}
+#giftMessage{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#100b20ee;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.inside{
+  background:linear-gradient(135deg,#fff0b5,#dca83b);
+  color:#4a2100;
+  padding:30px 20px;
+  border-radius:20px;
+  max-width:400px;
+  text-align:center;
+}
+#giftMessage button{
+  background:#8b2100;
+  color:white;
+  padding:12px 20px;
+  border:0;
+  border-radius:10px;
+}
+</style>
+
+<script>
+function openGift(){
+ document.getElementById("giftMessage").style.display="flex";
+}
+function closeGift(){
+ document.getElementById("giftMessage").style.display="none";
+}
+</script>
 </body>
 </html>
 
