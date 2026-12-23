@@ -279,6 +279,89 @@ function closeGift(){
  document.getElementById("giftMessage").style.display="none";
 }
 </script>
+<div id="myCountdown">
+  <h1>🎉 HAPPY NEW YEAR 🎉</h1>
+  <h2>2027</h2>
+  <p>नए साल के स्वागत में बाकी समय</p>
+
+  <div class="timer">
+    <div><span id="days">00</span><small>दिन</small></div>
+    <div><span id="hours">00</span><small>घंटे</small></div>
+    <div><span id="minutes">00</span><small>मिनट</small></div>
+    <div><span id="seconds">00</span><small>सेकंड</small></div>
+  </div>
+</div>
+
+<style>
+#myCountdown {
+  background:
+  linear-gradient(#0008,#000b),
+  url("file_00000000879c8211a4d7e6e8efb3ef00.png");
+  background-size:cover;
+  background-position:center;
+  padding:65px 10px;
+  margin:25px auto;
+  border:3px solid gold;
+  border-radius:20px;
+  color:white;
+  text-align:center;
+  max-width:600px;
+}
+#myCountdown h1 {
+  color:#ffdf70;
+  font-size:28px;
+}
+#myCountdown h2 {
+  font-size:65px;
+  color:gold;
+  margin:10px;
+}
+.timer {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.timer div {
+  background:#0009;
+  border:1px solid gold;
+  border-radius:12px;
+  padding:12px;
+  min-width:65px;
+}
+.timer span {
+  display:block;
+  font-size:27px;
+  color:#ffe17b;
+}
+.timer small {
+  font-size:13px;
+}
+</style>
+
+<script>
+function updateCountdown(){
+ const target=new Date("2027-01-01T00:00:00").getTime();
+ const now=Date.now();
+ let diff=target-now;
+
+ if(diff<0) diff=0;
+
+ document.getElementById("days").textContent=
+ Math.floor(diff/86400000);
+
+ document.getElementById("hours").textContent=
+ Math.floor(diff%86400000/3600000);
+
+ document.getElementById("minutes").textContent=
+ Math.floor(diff%3600000/60000);
+
+ document.getElementById("seconds").textContent=
+ Math.floor(diff%60000/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
 </body>
 </html>
 
