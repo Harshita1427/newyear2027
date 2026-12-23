@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:25px 15px;
+ background:linear-gradient(135deg,#100b20,#251039);
+ color:#ffe39a;font-family:Arial,sans-serif;
+ text-align:center;min-height:100vh;
+}
+.card{
+ max-width:500px;margin:20px auto;
+ padding:30px 18px;border:2px solid #e9c75b;
+ border-radius:25px;background:#171026;
+ box-shadow:0 0 25px #d6a83b55;
+}
+h1{font-size:36px;color:#ffd65e}
+h2{font-size:27px}
+p{font-size:20px;line-height:1.6}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ border-radius:10px;border:1px solid #d7b85a;
+ font-size:17px;
+}
+button{
+ width:100%;padding:14px;margin-top:12px;
+ border:0;border-radius:10px;
+ background:#20bd65;color:white;
+ font-size:18px;font-weight:bold;
+}
+#sender{color:white;font-size:19px}
+.form{
+ max-width:500px;margin:20px auto;padding:20px;
+ background:#211633;border-radius:18px;
+}
+label{display:block;text-align:left;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>🎉 HAPPY NEW YEAR 🎉</h1>
+<h2>2027</h2>
+<h2 id="receiver">प्रिय मित्र ❤️</h2>
+<p>आपको और आपके परिवार को नए साल की हार्दिक शुभकामनाएँ।</p>
+<p>आपका हर सपना पूरा हो और जीवन खुशियों से भर जाए।</p>
+<p>✨ 🎆 ✨</p>
+<p id="sender">आपका अपना शुभचिंतक ❤️</p>
+</div>
+
+<div class="form">
+<h2>🎁 अपनी Wish भेजें</h2>
+
+<label>जिस मित्र को विश भेजनी है उसका नाम:</label>
+<input id="friend" placeholder="मित्र का नाम लिखें">
+
+<label>अपना नाम लिखें:</label>
+<input id="myname" placeholder="अपना नाम लिखें">
+
+<button onclick="shareWish()">WhatsApp पर शेयर करें</button>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const receivedName = params.get("name");
+const receivedFrom = params.get("from");
+
+if(receivedName){
+ document.getElementById("receiver").textContent =
+ "प्रिय " + receivedName + " ❤️";
+}
+if(receivedFrom){
+ document.getElementById("sender").textContent =
+ "आपका अपना " + receivedFrom + " ❤️";
+}
+
+function shareWish(){
+ const friend = document.getElementById("friend").value.trim();
+ const myname = document.getElementById("myname").value.trim();
+
+ if(!friend || !myname){
+  alert("दोनों नाम लिखिए।");
+  return;
+ }
+
+ const link = location.origin + location.pathname +
+ "?name=" + encodeURIComponent(friend) +
+ "&from=" + encodeURIComponent(myname);
+
+ const message = "🎉 Happy New Year 2027 " + friend +
+ " ❤️ मेरी तरफ से आपके लिए खास शुभकामनाएँ!\n" + link;
+
+ window.open("https://wa.me/?text=" + encodeURIComponent(message),"_blank");
+}
+</script>
+
+</body>
+</html>
+
