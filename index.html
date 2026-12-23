@@ -162,6 +162,58 @@ function animate(){
 setInterval(burst,900);
 animate();
 </script>
+<button id="musicBtn" onclick="playMusic()">🎵 म्यूजिक चालू करें</button>
+
+<script>
+let musicCtx;
+let musicTimer;
+let musicOn = false;
+let noteIndex = 0;
+
+const notes = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880, 783.99
+];
+
+function playMusic(){
+  const btn = document.getElementById("musicBtn");
+
+  if(musicOn){
+    clearInterval(musicTimer);
+    musicCtx.close();
+    musicOn = false;
+    btn.textContent = "🎵 म्यूजिक चालू करें";
+    return;
+  }
+
+  musicCtx = new AudioContext();
+  musicOn = true;
+  btn.textContent = "🔇 म्यूजिक बंद करें";
+
+  function playNote(){
+    const osc = musicCtx.createOscillator();
+    const gain = musicCtx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = notes[noteIndex % notes.length];
+
+    gain.gain.setValueAtTime(0.001, musicCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.06, musicCtx.currentTime + 0.05);
+    gain.gain.linearRampToValueAtTime(0.001, musicCtx.currentTime + 0.35);
+
+    osc.connect(gain);
+    gain.connect(musicCtx.destination);
+
+    osc.start();
+    osc.stop(musicCtx.currentTime + 0.4);
+
+    noteIndex++;
+  }
+
+  playNote();
+  musicTimer = setInterval(playNote, 450);
+}
+</script>
 </body>
 </html>
 
