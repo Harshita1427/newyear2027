@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -39,6 +38,40 @@ button{
  background:#211633;border-radius:18px;
 }
 label{display:block;text-align:left;margin-top:10px}
+/* Mobile single-screen layout */
+@media (max-width: 600px) {
+  body {
+    margin: 0;
+    padding: 5px;
+  }
+
+  #myCountdown {
+    padding: 20px 5px;
+    margin: 10px auto;
+  }
+
+  #myCountdown h1 {
+    font-size: 20px;
+  }
+
+  #myCountdown h2 {
+    font-size: 42px;
+    margin: 5px;
+  }
+
+  .timer {
+    gap: 5px;
+  }
+
+  .timer div {
+    min-width: 52px;
+    padding: 8px 5px;
+  }
+
+  .timer span {
+    font-size: 21px;
+  }
+}
 </style>
 </head>
 <body>
