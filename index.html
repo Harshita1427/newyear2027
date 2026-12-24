@@ -223,29 +223,6 @@ function animate(){
 setInterval(burst,900);
 animate();
 </script>
- <button id="musicBtn" onclick="playMusic()">🎵 म्यूजिक चालू करें</button>
-
-<audio id="newSong" preload="auto">
-  <source src="Jab_Baji_Naya_Saal_Ke_Gana_Ta_Kamar_Hilaiye_76_Jana_🥀___#khesarilalyadav_🥀___Happy_New_Year_2025(256k).mp3" type="audio/mpeg">
-</audio>
-
-<script>
-function playMusic() {
-  const song = document.getElementById("newSong");
-  const btn = document.getElementById("musicBtn");
-
-  if (song.paused) {
-    song.play().then(() => {
-      btn.textContent = "🔇 म्यूजिक बंद करें";
-    }).catch(() => {
-      alert("गाना नहीं चल पाया। MP3 फाइल का नाम जाँचें।");
-    });
-  } else {
-    song.pause();
-    btn.textContent = "🎵 म्यूजिक चालू करें";
-  }
-}
-</script>
 <div id="giftCard" onclick="openGift()">
   <div class="gift">
     💌
@@ -394,10 +371,6 @@ function updateCountdown(){
 updateCountdown();
 setInterval(updateCountdown,1000);
 </script>
-<audio controls>
-  <source src="Jab_Baji_Naya_Saal_Ke_Gana_Ta_Kamar_Hilai.mp3" type="audio/mpeg">
-  आपका फोन ऑडियो नहीं चला सकता।
-</audio>
 </body>
 </html>
 
